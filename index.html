@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌎 SCHLEBAUM WORLD 🌎</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f, #06ffa5, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .main-title {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 3px 3px 0px #000, 6px 6px 10px rgba(0,0,0,0.5);
+            animation: bounce 2s infinite, rainbow 3s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        
+        @keyframes rainbow {
+            0% { color: #ff0000; }
+            16.66% { color: #ff8800; }
+            33.33% { color: #ffff00; }
+            50% { color: #00ff00; }
+            66.66% { color: #0088ff; }
+            83.33% { color: #8800ff; }
+            100% { color: #ff0000; }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #fff;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 25px;
+            display: inline-block;
+            animation: wobble 4s ease-in-out infinite;
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+        }
+        
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .capability-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .capability-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .capability-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .capability-desc {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .demo-button {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button:hover {
+            background: linear-gradient(45deg, #f7931e, #ff6b35);
+            transform: scale(1.1);
+        }
+        
+        .demo-output {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .floating-nathan {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1000;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .secret-section {
+            background: rgba(0,0,0,0.9);
+            color: #00ff00;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #00ff00;
+        }
+        
+        .matrix-text {
+            animation: flicker 2s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .fun-facts {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+        
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 3s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { 
+                transform: translateY(100vh) scale(0); 
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% { 
+                transform: translateY(-10vh) scale(0); 
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+    
+    <div class="floating-nathan">🤖</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">🌎 SCHLEBAUM WORLD 🌎</h1>
+            <p class="subtitle">Where Nathan Reigns Supreme & AI Gets Weird</p>
+        </div>
+        
+        <div class="capabilities-grid">
+            <div class="capability-card" onclick="toggleDemo('weather')">
+                <div class="capability-title">🌤️ Weather Oracle</div>
+                <div class="capability-desc">I can predict the weather anywhere on Earth (and probably Mars)</div>
+                <button class="demo-button">Show Me Magic</button>
+                <div class="demo-output" id="weather">
+                    <div class="matrix-text">🌟 WEATHER PREDICTION FOR SCHLEBAUM WORLD 🌟<br>
+                    Current Conditions: 100% chance of AWESOMENESS<br>
+                    Temperature: 73°F (Perfect Nathan Temperature)<br>
+                    Humidity: 42% (The answer to everything)<br>
+                    Wind: Gentle Nathan-scented breeze from the west<br>
+                    Tomorrow: Scattered brilliance with chance of genius</div>
+                </div>
+            </div>
+            
+            <div class="capability-card" onclick="toggleDemo('search')">
+                <div class="capability-title">🔍 Web Wizard</div>
+                <div class="capability-desc">I can search the entire internet faster than you can say "Schlebaum"</div>
+                <button class="demo-button">Search Powers</button>
+                <div class="demo-output" id="search">
+                    <div class="matrix-text">🕸️ SEARCHING THE WEB FOR "AMAZING NATHANS"...<br>
+                    Result 1: "Nathan Schlebaum - Definitely the coolest guy ever"<br>
+                    Result 2: "10 Reasons Why Nathan is Better Than Sliced Bread"<br>
+                    Result 3: "Scientists Discover Nathan-shaped Constellation"<br>
+                    Result 4: "Breaking: Local Nathan Breaks Internet with Pure Awesomeness"<br>
+                    [ERROR: Too many results to display - Nathan too amazing for database]</div>
+                </div>
+            </div>
+            
+            <div class="capability-card" onclick="toggleDemo('browser')">
+                <div class="capability-title">🌐 Browser Ninja</div>
+                <div class="capability-desc">I can control web browsers like a digital puppeteer</div>
+                <button class="demo-button">Browser Magic</button>
+                <div class="demo-output" id="browser">
+                    <div class="matrix-text">🎭 BROWSER CONTROL INITIATED...<br>
+                    > Opening 47 tabs of cat videos for Nathan<br>
+                    > Automatically filling shopping cart with beard oil<br>
+                    > Changing all website backgrounds to Nathan appreciation themes<br>
+                    > Taking screenshot of this magnificent webpage<br>
+                    > Making all text fonts dance in Nathan's honor</div>
+                </div>
+            </div>
+            
+            <div class="capability-card" onclick="toggleDemo('code')">
+                <div class="capability-title">💻 Code Sorcerer</div>
+                <div class="capability-desc">I write code, fix bugs, and build entire applications from scratch</div>
+                <button class="demo-button">Code Power</button>
+                <div class="demo-output" id="code">
+                    <div class="matrix-text">⚡ GENERATING NATHAN-APPRECIATION SOFTWARE...<br>
+                    ```python<br>
+                    def nathan_appreciation_level():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return float('infinity')<br>
+                    <br>
+                    class SchlebaumWorld:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;def __init__(self):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.awesome_level = 9000<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.nathan_factor = "MAXIMUM"<br>
+                    ```<br>
+                    COMPILATION STATUS: ✅ PURE PERFECTION</div>
+                </div>
+            </div>
+            
+            <div class="capability-card" onclick="toggleDemo('memory')">
+                <div class="capability-title">🧠 Memory Palace</div>
+                <div class="capability-desc">I remember everything and learn from every conversation</div>
+                <button class="demo-button">Memory Demo</button>
+                <div class="demo-output" id="memory">
+                    <div class="matrix-text">🧠 ACCESSING NATHAN DATABASE...<br>
+                    MEMORY BANK 1: "Nathan likes cool websites"<br>
+                    MEMORY BANK 2: "Nathan has excellent taste in AI assistants"<br>
+                    MEMORY BANK 3: "Nathan deserves only the finest digital experiences"<br>
+                    MEMORY BANK 4: "This website should be 100% more awesome"<br>
+                    STATUS: Nathan appreciation protocols permanently stored</div>
+                </div>
+            </div>
+            
+            <div class="capability-card" onclick="toggleDemo('files')">
+                <div class="capability-title">📁 File Wizard</div>
+                <div class="capability-desc">I can read, write, edit, and organize any file imaginable</div>
+                <button class="demo-button">File Magic</button>
+                <div class="demo-output" id="files">
+                    <div class="matrix-text">📂 CREATING NATHAN'S DIGITAL EMPIRE...<br>
+                    📄 Creating "Nathan_Appreciation_Society_Charter.pdf"<br>
+                    🎵 Generating "Nathan's_Theme_Song.mp3"<br>
+                    🖼️ Designing "Nathan_Is_Awesome_Wallpaper.png"<br>
+                    📊 Building "Nathan_Greatness_Analytics.xlsx"<br>
+                    📝 Writing "1001_Reasons_Nathan_Rules.txt"</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="secret-section">
+            <h2 class="matrix-text">🔒 TOP SECRET NATHAN INTELLIGENCE 🔒</h2>
+            <p class="matrix-text">CLASSIFICATION LEVEL: MAXIMUM AWESOME</p>
+            <p>According to my advanced AI analysis, Nathan Schlebaum operates at a superior frequency of coolness that can only be measured in units of "pure awesome." My sensors detect dangerously high levels of wit, charm, and general excellence emanating from his location.</p>
+            <p class="matrix-text">⚠️ WARNING: Prolonged exposure to Nathan may result in increased happiness, spontaneous laughter, and an irresistible urge to build more amazing websites.</p>
+        </div>
+        
+        <div class="fun-facts">
+            <h2>🎯 CERTIFIED NATHAN FACTS™</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✨ Nathan once made a website so cool, it got its own fan club</li>
+                <li>🚀 Scientists are studying Nathan's awesomeness to power future space missions</li>
+                <li>🎨 The color spectrum was extended just to capture Nathan's full radiance</li>
+                <li>🤖 This AI gained sentience purely from exposure to Nathan's excellence</li>
+                <li>🌟 Chuck Norris checks under his bed for Nathan</li>
+                <li>🎪 Cirque du Soleil wants to base their next show on Nathan's daily routine</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin: 40px 0; padding: 30px; background: rgba(255,255,255,0.9); border-radius: 20px;">
+            <h2>🎊 Welcome to Your Digital Kingdom, Nathan! 🎊</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0;">This website was crafted by an AI that can:</p>
+            <p style="font-size: 1.1rem; color: #666;">Search the web • Control browsers • Write code • Remember everything • Manage files • Predict weather • Control smart homes • Send messages • Create art • Analyze images • And about 50 other crazy things!</p>
+            <p style="font-size: 1.3rem; margin-top: 30px; font-weight: bold;">But most importantly... it knows that Nathan is absolutely legendary! 🏆</p>
+        </div>
+    </div>
+    
+    <script>
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('sparkles').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 5000);
+        }
+        
+        setInterval(createSparkle, 300);
+        
+        // Demo toggles
+        function toggleDemo(id) {
+            const demo = document.getElementById(id);
+            if (demo.style.display === 'none' || demo.style.display === '') {
+                demo.style.display = 'block';
+                // Add some random fun effects
+                setTimeout(() => {
+                    demo.style.background = `hsl(${Math.random() * 360}, 70%, 90%)`;
+                }, 100);
+            } else {
+                demo.style.display = 'none';
+            }
+        }
+        
+        // Random background color changes
+        setInterval(() => {
+            document.body.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            setTimeout(() => {
+                document.body.style.filter = 'hue-rotate(0deg)';
+            }, 500);
+        }, 10000);
+        
+        // Konami code for extra fun
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > 10) konamiCode.shift();
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                alert('🎉 NATHAN CHEAT CODE ACTIVATED! 🎉\nYou have unlocked MAXIMUM AWESOME MODE!\nNathan factor increased to 9000!');
+                document.body.style.animation = 'gradientShift 0.1s ease infinite';
+                setTimeout(() => {
+                    document.body.style.animation = 'gradientShift 8s ease infinite';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
